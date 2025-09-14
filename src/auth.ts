@@ -39,32 +39,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             );
             if (!response.ok) {
               console.error('Failed to add user to Discord server:', await response.json());
+              // We won't block sign-in if this fails, just log it.
             }
           }
-
-          // Save user to database
-          const { error } = await supabase
-            .from('users')
-            .upsert(
-              {
-                id: user.id,
-                name: user.name,
-                email: user.email,
-                image: user.image,
-              },
-              { onConflict: 'id' }
-            );
-
-          if (error) {
-            console.error('Error saving user to database:', error);
-            // Decide if you want to block sign-in on db error
-            return false;
-          }
-
-          return true;
+          
+          return true; // Allow sign-in regardless of database operation
         } catch (error) {
           console.error('Error during sign in callback:', error);
-          return false;
+          return false; // Block sign-in on unexpected error
         }
       }
       return true;
