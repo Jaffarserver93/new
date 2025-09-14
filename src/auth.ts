@@ -5,11 +5,6 @@ import { createClient } from '@supabase/supabase-js';
 
 const scopes = ['identify', 'email', 'guilds.join'];
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
-
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
     Discord({
@@ -21,6 +16,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   callbacks: {
     async signIn({ user, account, profile }) {
       if (account?.provider === 'discord' && profile) {
+        // Create a Supabase client with the service role key for admin operations
+        const supabaseAdmin = createClient(
+          process.env.NEXT_PUBLIC_SUPABASE_URL!,
+          process.env.SUPABASE_SERVICE_ROLE_KEY!
+        );
+
         try {
           // Add user to Discord server
           if (process.env.DISCORD_BOT_TOKEN && process.env.DISCORD_SERVER_ID) {
@@ -42,8 +43,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             }
           }
 
-          // Save user to database
-          const { error } = await supabase.from('users').upsert(
+          // Save user to database using the admin client
+          const { error } = await supabaseAdmin.from('users').upsert(
             {
               id: user.id,
               name: user.name,
