@@ -68,11 +68,11 @@ export function Header() {
                   <span className="sr-only">Open menu</span>
                 </Button>
               </DialogTrigger>
-              <DialogContent className="glass-card h-full w-full max-w-full flex flex-col items-center justify-center p-0 m-0">
-                <nav className="flex flex-col items-center gap-8">
+              <DialogContent className="glass-card">
+                <nav className="flex flex-col items-center gap-6 py-8">
                   {navLinks.map(({ href, label }) => (
                     <DialogClose key={label} asChild>
-                        <Link href={href} className="text-4xl font-bold tracking-tight transition-colors hover:text-primary">{label}</Link>
+                        <Link href={href} className="text-2xl font-bold tracking-tight transition-colors hover:text-primary">{label}</Link>
                     </DialogClose>
                   ))}
                 </nav>
