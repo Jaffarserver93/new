@@ -30,8 +30,9 @@ export async function suggestDomainNames(
   formData: FormData
 ): Promise<SuggestDomainNamesOutput> {
   const keywords = formData.get('keywords');
-  if (typeof keywords !== 'string') {
-    return { suggestions: [] };
+  if (typeof keywords !== 'string' || !keywords) {
+    // Return current state if keywords are invalid, to not clear previous suggestions on empty submit
+    return currentState;
   }
   return suggestDomainNamesFlow({ keywords });
 }
