@@ -5,7 +5,22 @@ import { Moon, Sun, Palette } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
 export function ModeToggle() {
+  const [mounted, setMounted] = React.useState(false);
   const { theme, setTheme } = useTheme();
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    // Render a placeholder or null on the server and initial client render
+    return (
+       <div className="flex items-center space-x-2">
+        <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-1 flex items-center space-x-1 h-[40px] w-[100px]">
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-center space-x-2">
