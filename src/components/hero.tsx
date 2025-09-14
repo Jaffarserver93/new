@@ -3,10 +3,10 @@ import { Button } from '@/components/ui/button';
 import { DomainSuggester } from '@/components/domain-suggester';
 import { DiscordIcon } from './icons/discord-icon';
 import { Gamepad2, ArrowRight } from 'lucide-react';
-import { signInWithDiscord } from '@/lib/auth-actions';
-import type { User } from '@supabase/supabase-js';
+import { signIn } from 'next-auth/react';
+import type { User } from 'next-auth';
 
-export function Hero({ user }: { user: User | null }) {
+export function Hero({ user }: { user?: User | null }) {
   return (
     <section id="hero" className="relative text-center py-20 sm:py-32 lg:py-40">
       <div className="container mx-auto px-4">
@@ -25,12 +25,10 @@ export function Hero({ user }: { user: User | null }) {
             </Link>
           </Button>
           {!user && (
-            <form action={signInWithDiscord}>
-              <Button variant="outline" size="lg" type="submit" className="h-14 px-8 text-lg w-full sm:w-auto">
-                  <DiscordIcon className="h-6 w-6 mr-2" />
-                  Login with Discord
-              </Button>
-            </form>
+            <Button variant="outline" size="lg" onClick={() => signIn('discord')} className="h-14 px-8 text-lg w-full sm:w-auto">
+                <DiscordIcon className="h-6 w-6 mr-2" />
+                Login with Discord
+            </Button>
           )}
         </div>
         <DomainSuggester />

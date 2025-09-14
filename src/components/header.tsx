@@ -5,9 +5,8 @@ import Link from 'next/link';
 import { Cloud, Menu, User as UserIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ModeToggle } from '@/components/mode-toggle';
-import { Dialog, DialogContent, DialogTrigger, DialogClose, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogClose, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-import type { User } from '@supabase/supabase-js';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import {
   DropdownMenu,
@@ -17,7 +16,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
-import { signInWithDiscord, signOut } from '@/lib/auth-actions';
+import { signIn, signOut } from 'next-auth/react';
+import type { User } from 'next-auth';
 
 const navLinks = [
   { href: '#home', label: 'Home' },
@@ -26,7 +26,7 @@ const navLinks = [
   { href: '#contact', label: 'Contact' },
 ];
 
-export function Header({ user }: { user: User | null }) {
+export function Header({ user }: { user?: User | null }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -44,9 +44,9 @@ export function Header({ user }: { user: User | null }) {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-10 w-10 rounded-full">
               <Avatar className="h-10 w-10">
-                <AvatarImage src={user.user_metadata.avatar_url} alt={user.user_metadata.full_name} />
+                <AvatarImage src={user.image ?? ''} alt={user.name ?? ''} />
                 <AvatarFallback>
-                  {user.user_metadata.full_name?.split(' ').map((n: string) => n[0]).join('') || <UserIcon />}
+                  {user.name?.split(' ').map((n: string) => n[0]).join('') || <UserIcon />}
                 </AvatarFallback>
               </Avatar>
             </Button>
@@ -54,26 +54,20 @@ export function Header({ user }: { user: User | null }) {
           <DropdownMenuContent className="w-56" align="end" forceMount>
             <DropdownMenuLabel className="font-normal">
               <div className="flex flex-col space-y-1">
-                <p className="text-sm font-medium leading-none">{user.user_metadata.full_name}</p>
+                <p className="text-sm font-medium leading-none">{user.name}</p>
                 <p className="text-xs leading-none text-muted-foreground">{user.email}</p>
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <form action={signOut}>
-              <button type="submit" className="w-full">
-                <DropdownMenuItem>
-                  Log out
-                </DropdownMenuItem>
-              </button>
-            </form>
+            <DropdownMenuItem onClick={() => signOut()}>
+              Log out
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );
     }
     return (
-      <form action={signInWithDiscord}>
-        <Button>Login</Button>
-      </form>
+      <Button onClick={() => signIn('discord')}>Login</Button>
     );
   };
 

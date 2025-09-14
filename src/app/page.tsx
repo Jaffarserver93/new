@@ -7,13 +7,11 @@ import { Cta } from '@/components/cta';
 import { Footer } from '@/components/footer';
 import { Features } from '@/components/features';
 import { getServices, getStats, getTestimonials } from '@/lib/db';
-import { createClient } from '@/lib/supabase/server';
+import { auth } from '@/app/api/auth/[...nextauth]/route';
+
 
 export default async function Home() {
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const session = await auth();
 
   const [services, stats, testimonials] = await Promise.all([
     getServices(),
@@ -23,9 +21,9 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col min-h-screen gradient-background">
-      <Header user={user} />
+      <Header user={session?.user} />
       <main className="flex-1">
-        <Hero user={user} />
+        <Hero user={session?.user} />
         <Services services={services} />
         <Stats stats={stats} />
         <Features />
