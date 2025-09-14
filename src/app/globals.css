@@ -3,53 +3,49 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    @apply scroll-smooth;
-  }
-
   :root {
     --background: 0 0% 100%;
-    --foreground: 273 26% 12%;
+    --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
-    --card-foreground: 273 26% 12%;
+    --card-foreground: 0 0% 3.9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 273 26% 12%;
-    --primary: 275 62% 46%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 284 69% 61%;
     --primary-foreground: 0 0% 98%;
     --secondary: 0 0% 96.1%;
-    --secondary-foreground: 275 26% 25%;
+    --secondary-foreground: 0 0% 9%;
     --muted: 0 0% 96.1%;
     --muted-foreground: 0 0% 45.1%;
-    --accent: 340 82% 69%;
+    --accent: 333 93% 56%;
     --accent-foreground: 0 0% 9%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 89.8%;
     --input: 0 0% 89.8%;
-    --ring: 275 62% 46%;
+    --ring: 284 69% 61%;
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 273 26% 12%;
+    --background: 0 0% 13.3%;
     --foreground: 0 0% 98%;
-    --card: 273 26% 15%;
+    --card: 0 0% 16%;
     --card-foreground: 0 0% 98%;
-    --popover: 273 26% 12%;
+    --popover: 0 0% 13.3%;
     --popover-foreground: 0 0% 98%;
-    --primary: 275 62% 56%;
+    --primary: 284 69% 61%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 273 26% 20%;
+    --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 273 26% 20%;
+    --muted: 0 0% 15%;
     --muted-foreground: 0 0% 63.9%;
-    --accent: 340 82% 69%;
-    --accent-foreground: 0 0% 9%;
+    --accent: 333 93% 56%;
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 273 20% 25%;
-    --input: 273 20% 25%;
-    --ring: 340 82% 75%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 284 69% 61%;
   }
 }
 
@@ -59,6 +55,12 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  .gradient-background {
+    background-color: hsl(var(--background));
+    background-image: radial-gradient(at 15% 25%, hsla(284, 69%, 61%, 0.25) 0px, transparent 50%),
+                      radial-gradient(at 85% 15%, hsla(333, 93%, 56%, 0.2) 0px, transparent 50%),
+                      radial-gradient(at 75% 85%, hsla(210, 80%, 50%, 0.15) 0px, transparent 50%);
   }
 }
 

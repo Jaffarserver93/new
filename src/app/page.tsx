@@ -15,8 +15,7 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(circle_at_top_left,#9D4EDD30,transparent_30%),radial-gradient(circle_at_bottom_right,#F7258520,transparent_30%)]"></div>
+    <div className="flex flex-col min-h-screen gradient-background">
       <Header />
       <main className="flex-1">
         <Hero />
