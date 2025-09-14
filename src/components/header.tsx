@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Cloud, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ModeToggle } from '@/components/mode-toggle';
-import { Dialog, DialogContent, DialogTrigger, DialogClose } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTrigger, DialogClose, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -68,7 +68,8 @@ export function Header() {
                   <span className="sr-only">Open menu</span>
                 </Button>
               </DialogTrigger>
-              <DialogContent className="glass-card">
+              <DialogContent className="glass-card w-auto max-w-[calc(100vw-2rem)] sm:max-w-md rounded-2xl">
+                <DialogTitle className="sr-only">Navigation Menu</DialogTitle>
                 <nav className="flex flex-col items-center gap-6 py-8">
                   {navLinks.map(({ href, label }) => (
                     <DialogClose key={label} asChild>
