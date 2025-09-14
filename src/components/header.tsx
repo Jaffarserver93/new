@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Cloud, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ModeToggle } from '@/components/mode-toggle';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogTrigger, DialogClose } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -61,25 +61,23 @@ export function Header() {
           <ModeToggle />
           <Button>Login</Button>
           <div className="md:hidden">
-            <Sheet>
-              <SheetTrigger asChild>
+            <Dialog>
+              <DialogTrigger asChild>
                 <Button variant="outline" size="icon">
                   <Menu className="h-6 w-6" />
                   <span className="sr-only">Open menu</span>
                 </Button>
-              </SheetTrigger>
-              <SheetContent side="right">
-                <div className="flex flex-col p-6 pt-12">
-                  <nav className="flex flex-col items-start gap-4">
-                    {navLinks.map(({ href, label }) => (
-                      <SheetClose key={label} asChild>
-                         <Link href={href} className="text-2xl font-medium">{label}</Link>
-                      </SheetClose>
-                    ))}
-                  </nav>
-                </div>
-              </SheetContent>
-            </Sheet>
+              </DialogTrigger>
+              <DialogContent className="glass-card h-full w-full max-w-full flex flex-col items-center justify-center p-0 m-0">
+                <nav className="flex flex-col items-center gap-8">
+                  {navLinks.map(({ href, label }) => (
+                    <DialogClose key={label} asChild>
+                        <Link href={href} className="text-4xl font-bold tracking-tight transition-colors hover:text-primary">{label}</Link>
+                    </DialogClose>
+                  ))}
+                </nav>
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
       </div>
