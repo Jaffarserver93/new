@@ -1,17 +1,7 @@
-import { createClient } from '@supabase/supabase-js';
 import type { Service, Stat, Testimonial } from '@/types';
 
-// It's not recommended to keep credentials in the code.
-// We will use environment variables to store them.
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
-
-function getSupabase() {
-  if (supabaseUrl && supabaseAnonKey) {
-    return createClient(supabaseUrl, supabaseAnonKey);
-  }
-  return null;
-}
+// Using mock data as we are not connected to a database.
+// This avoids errors related to database connection issues.
 
 export async function getServices(): Promise<Service[]> {
   const mockServices: Service[] = [
@@ -20,24 +10,7 @@ export async function getServices(): Promise<Service[]> {
     { title: 'VPS Hosting', description: 'Powerful and scalable enterprise solutions.', price: 270, cta: 'Launch VPS' },
   ];
   
-  const supabase = getSupabase();
-  if (!supabase) {
-    console.log('Using mock services due to missing Supabase credentials.');
-    return mockServices;
-  }
-
-  const { data, error } = await supabase.from('services').select('*');
-  
-  if (error) {
-    console.error('Failed to fetch services:', error.message);
-    return mockServices;
-  }
-  
-  if (!data || data.length === 0) {
-    return mockServices;
-  }
-  
-  return data as Service[];
+  return mockServices;
 }
 
 export async function getStats(): Promise<Stat[]> {
@@ -47,25 +20,8 @@ export async function getStats(): Promise<Stat[]> {
     { label: 'Support', value: '24/7' },
     { label: 'Rating', value: '5★' },
   ];
-  
-  const supabase = getSupabase();
-  if (!supabase) {
-    console.log('Using mock stats due to missing Supabase credentials.');
-    return mockStats;
-  }
 
-  const { data, error } = await supabase.from('stats').select('*');
-
-  if (error) {
-    console.error('Failed to fetch stats:', error.message);
-    return mockStats;
-  }
-
-  if (!data || data.length === 0) {
-    return mockStats;
-  }
-  
-  return data as Stat[];
+  return mockStats;
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {
@@ -75,22 +31,5 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     { name: 'Rohit Kumar', review: 'I was looking for a reliable VPS and JXFRCloud delivered. The performance is excellent for my business.', rating: 4 },
   ];
 
-  const supabase = getSupabase();
-  if (!supabase) {
-    console.log('Using mock testimonials due to missing Supabase credentials.');
-    return mockTestimonials;
-  }
-
-  const { data, error } = await supabase.from('testimonials').select('*');
-
-  if (error) {
-    console.error('Failed to fetch testimonials:', error.message);
-    return mockTestimonials;
-  }
-  
-  if (!data || data.length === 0) {
-    return mockTestimonials;
-  }
-
-  return data as Testimonial[];
+  return mockTestimonials;
 }

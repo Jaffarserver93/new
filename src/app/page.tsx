@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/header';
 import { Hero } from '@/components/hero';
 import { Services } from '@/components/services';
@@ -7,7 +8,7 @@ import { Cta } from '@/components/cta';
 import { Footer } from '@/components/footer';
 import { Features } from '@/components/features';
 import { getServices, getStats, getTestimonials } from '@/lib/db';
-import { auth } from '@/app/api/auth/[...nextauth]/route';
+import { auth } from '@/auth';
 
 
 export default async function Home() {
