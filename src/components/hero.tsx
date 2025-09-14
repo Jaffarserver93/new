@@ -1,0 +1,31 @@
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { DomainSuggester } from '@/components/domain-suggester';
+import { DiscordIcon } from './icons/discord-icon';
+
+export function Hero() {
+  return (
+    <section id="hero" className="relative text-center py-20 sm:py-32 lg:py-40">
+      <div className="container mx-auto px-4">
+        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-7xl font-headline bg-clip-text text-transparent bg-gradient-to-b from-foreground/90 to-foreground/60">
+          Power Your Digital Dreams
+        </h1>
+        <p className="mt-6 text-lg max-w-3xl mx-auto text-muted-foreground sm:text-xl">
+          Premium domain registration, blazing-fast Minecraft hosting, and enterprise VPS solutions designed for Indian users.
+        </p>
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Button asChild size="lg" className="bg-purple-gradient font-bold text-lg h-14 px-8 transition-transform hover:scale-105 w-full sm:w-auto">
+            <Link href="#services">Start Hosting</Link>
+          </Button>
+          <Button variant="outline" size="lg" asChild className="h-14 px-8 text-lg w-full sm:w-auto">
+            <Link href="#">
+              <DiscordIcon className="h-6 w-6 mr-2" />
+              Login with Discord
+            </Link>
+          </Button>
+        </div>
+        <DomainSuggester />
+      </div>
+    </section>
+  );
+}

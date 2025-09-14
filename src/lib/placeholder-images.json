@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "testimonial-arjun",
+      "description": "Avatar for Arjun Sharma",
+      "imageUrl": "https://picsum.photos/seed/arjun/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "testimonial-priya",
+      "description": "Avatar for Priya Patel",
+      "imageUrl": "https://picsum.photos/seed/priya/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "testimonial-rohit",
+      "description": "Avatar for Rohit Kumar",
+      "imageUrl": "https://picsum.photos/seed/rohit/100/100",
+      "imageHint": "man portrait"
+    }
+  ]
 }
