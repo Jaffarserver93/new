@@ -11,11 +11,11 @@ export function Cta() {
         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
           Join thousands of creators and businesses powering their digital dreams with JXFRCloud™.
         </p>
-        <div className="mt-8 flex justify-center gap-4">
-          <Button asChild size="lg" className="bg-red-gradient font-bold text-lg transition-transform hover:scale-105">
+        <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+          <Button asChild size="lg" className="bg-red-gradient font-bold text-lg transition-transform hover:scale-105 w-full sm:w-auto">
             <Link href="#hero">Register Domain</Link>
           </Button>
-          <Button asChild size="lg" className="bg-purple-gradient font-bold text-lg transition-transform hover:scale-105">
+          <Button asChild size="lg" className="bg-purple-gradient font-bold text-lg transition-transform hover:scale-105 w-full sm:w-auto">
             <Link href="#services">Start Hosting</Link>
           </Button>
         </div>
