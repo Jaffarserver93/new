@@ -1,6 +1,4 @@
 import type { Service, Stat, Testimonial } from '@/types';
-import { createClient } from '@supabase/supabase-js';
-import type { User } from 'next-auth';
 
 // Using mock data as we are not connected to a database.
 // This avoids errors related to database connection issues.
@@ -34,30 +32,4 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   ];
 
   return mockTestimonials;
-}
-
-export async function upsertUser(user: User & { id: string }) {
-    const supabaseAdmin = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-        },
-      }
-    );
-
-    const { error } = await supabaseAdmin
-      .from('users')
-      .upsert({
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        image: user.image,
-      });
-
-    if (error) {
-        throw new Error(`Error upserting user: ${error.message}`);
-    }
 }

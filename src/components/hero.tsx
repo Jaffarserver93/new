@@ -5,10 +5,21 @@ import { Button } from '@/components/ui/button';
 import { DomainSuggester } from '@/components/domain-suggester';
 import { DiscordIcon } from './icons/discord-icon';
 import { Gamepad2, ArrowRight } from 'lucide-react';
-import { signIn } from 'next-auth/react';
-import type { User } from 'next-auth';
+import { createClient } from '@/lib/supabase/client';
+import type { User } from '@supabase/supabase-js';
 
 export function Hero({ user }: { user?: User | null }) {
+  const supabase = createClient();
+
+  const handleLogin = async () => {
+    await supabase.auth.signInWithOAuth({
+      provider: 'discord',
+      options: {
+        redirectTo: `${location.origin}/api/auth/callback`,
+      },
+    });
+  };
+
   return (
     <section id="hero" className="relative text-center py-20 sm:py-32 lg:py-40">
       <div className="container mx-auto px-4">
@@ -27,7 +38,7 @@ export function Hero({ user }: { user?: User | null }) {
             </Link>
           </Button>
           {!user && (
-            <Button variant="outline" size="lg" onClick={() => signIn('discord')} className="h-14 px-8 text-lg w-full sm:w-auto">
+            <Button variant="outline" size="lg" onClick={handleLogin} className="h-14 px-8 text-lg w-full sm:w-auto">
                 <DiscordIcon className="h-6 w-6 mr-2" />
                 Login with Discord
             </Button>
