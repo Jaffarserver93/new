@@ -25,8 +25,15 @@ const SuggestDomainNamesOutputSchema = z.object({
 });
 export type SuggestDomainNamesOutput = z.infer<typeof SuggestDomainNamesOutputSchema>;
 
-export async function suggestDomainNames(input: SuggestDomainNamesInput): Promise<SuggestDomainNamesOutput> {
-  return suggestDomainNamesFlow(input);
+export async function suggestDomainNames(
+  currentState: SuggestDomainNamesOutput,
+  formData: FormData
+): Promise<SuggestDomainNamesOutput> {
+  const keywords = formData.get('keywords');
+  if (typeof keywords !== 'string') {
+    return { suggestions: [] };
+  }
+  return suggestDomainNamesFlow({ keywords });
 }
 
 const prompt = ai.definePrompt({
