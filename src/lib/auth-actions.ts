@@ -1,12 +1,16 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 export async function signInWithDiscord() {
   const supabase = createClient();
-  const origin = headers().get('origin');
+  const origin = process.env.NEXT_PUBLIC_SITE_URL;
+
+  if (!origin) {
+    console.error('Missing NEXT_PUBLIC_SITE_URL environment variable');
+    return;
+  }
 
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'discord',
