@@ -1,28 +1,16 @@
-import mysql from 'mysql2/promise';
+import { createClient } from '@supabase/supabase-js';
 import type { Service, Stat, Testimonial } from '@/types';
 
 // It's not recommended to keep credentials in the code.
 // We will use environment variables to store them.
-const dbConfig = {
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_DATABASE,
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-  connectTimeout: 10000, // 10 seconds
-};
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 
-async function getDbConnection() {
-  try {
-    const connection = await mysql.createConnection(dbConfig);
-    await connection.connect();
-    return connection;
-  } catch (error) {
-    console.error('Failed to connect to the database:', error);
-    return null;
+function getSupabase() {
+  if (supabaseUrl && supabaseAnonKey) {
+    return createClient(supabaseUrl, supabaseAnonKey);
   }
+  return null;
 }
 
 export async function getServices(): Promise<Service[]> {
@@ -32,21 +20,20 @@ export async function getServices(): Promise<Service[]> {
     { title: 'VPS Hosting', description: 'Powerful and scalable enterprise solutions.', price: 270, cta: 'Launch VPS' },
   ];
   
-  const connection = await getDbConnection();
-  if (!connection) {
-    console.log('Using mock services due to database connection failure.');
+  const supabase = getSupabase();
+  if (!supabase) {
+    console.log('Using mock services due to missing Supabase credentials.');
     return mockServices;
   }
 
   try {
-    const [rows] = await connection.query('SELECT title, description, price, cta FROM services');
-    if ((rows as any[]).length === 0) return mockServices;
-    return rows as Service[];
+    const { data, error } = await supabase.from('services').select('*');
+    if (error) throw error;
+    if (!data || data.length === 0) return mockServices;
+    return data as Service[];
   } catch (error) {
     console.error('Failed to fetch services:', error);
     return mockServices;
-  } finally {
-    await connection.end();
   }
 }
 
@@ -58,21 +45,20 @@ export async function getStats(): Promise<Stat[]> {
     { label: 'Rating', value: '5★' },
   ];
   
-  const connection = await getDbConnection();
-  if (!connection) {
-    console.log('Using mock stats due to database connection failure.');
+  const supabase = getSupabase();
+  if (!supabase) {
+    console.log('Using mock stats due to missing Supabase credentials.');
     return mockStats;
   }
 
   try {
-    const [rows] = await connection.query('SELECT label, value FROM stats');
-    if ((rows as any[]).length === 0) return mockStats;
-    return rows as Stat[];
+    const { data, error } = await supabase.from('stats').select('*');
+    if (error) throw error;
+    if (!data || data.length === 0) return mockStats;
+    return data as Stat[];
   } catch (error) {
     console.error('Failed to fetch stats:', error);
     return mockStats;
-  } finally {
-    await connection.end();
   }
 }
 
@@ -83,20 +69,19 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     { name: 'Rohit Kumar', review: 'I was looking for a reliable VPS and JXFRCloud delivered. The performance is excellent for my business.', rating: 4 },
   ];
 
-  const connection = await getDbConnection();
-  if (!connection) {
-    console.log('Using mock testimonials due to database connection failure.');
+  const supabase = getSupabase();
+  if (!supabase) {
+    console.log('Using mock testimonials due to missing Supabase credentials.');
     return mockTestimonials;
   }
 
   try {
-    const [rows] = await connection.query('SELECT name, review, rating FROM testimonials');
-    if ((rows as any[]).length === 0) return mockTestimonials;
-    return rows as Testimonial[];
+    const { data, error } = await supabase.from('testimonials').select('*');
+    if (error) throw error;
+    if (!data || data.length === 0) return mockTestimonials;
+    return data as Testimonial[];
   } catch (error) {
     console.error('Failed to fetch testimonials:', error);
     return mockTestimonials;
-  } finally {
-    if (connection) await connection.end();
   }
 }
