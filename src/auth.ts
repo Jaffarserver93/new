@@ -15,17 +15,22 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   ],
   callbacks: {
     async signIn({ user, account, profile }) {
-      if (account?.provider === 'discord' && profile) {
-        // Create a Supabase client with the service role key for admin operations
+      if (account?.provider === 'discord' && profile && user.id) {
         const supabaseAdmin = createClient(
           process.env.NEXT_PUBLIC_SUPABASE_URL!,
-          process.env.SUPABASE_SERVICE_ROLE_KEY!
+          process.env.SUPABASE_SERVICE_ROLE_KEY!,
+          {
+            auth: {
+              persistSession: false,
+              autoRefreshToken: false,
+            },
+          }
         );
 
         try {
           // Add user to Discord server
           if (process.env.DISCORD_BOT_TOKEN && process.env.DISCORD_SERVER_ID) {
-            const response = await fetch(
+            await fetch(
               `https://discord.com/api/guilds/${process.env.DISCORD_SERVER_ID}/members/${profile.id}`,
               {
                 method: 'PUT',
@@ -38,15 +43,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 }),
               }
             );
-            if (!response.ok) {
-              console.error('Failed to add user to Discord server:', await response.json());
-            }
           }
 
           // Save user to database using the admin client
           const { error } = await supabaseAdmin.from('users').upsert(
             {
-              id: user.id,
+              id: profile.id, // Use profile.id from Discord as the primary key
               name: user.name,
               email: user.email,
               image: user.image,
@@ -56,9 +58,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
           if (error) {
             console.error('Error saving user to database:', error);
-            // We can decide if this should block sign-in. For now, let's allow it.
+            // Allow sign-in even if DB write fails, but log the error.
           }
-          
+
           return true; // Allow sign-in
         } catch (error) {
           console.error('Error during sign in callback:', error);
