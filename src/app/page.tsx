@@ -7,8 +7,14 @@ import { Cta } from '@/components/cta';
 import { Footer } from '@/components/footer';
 import { Features } from '@/components/features';
 import { getServices, getStats, getTestimonials } from '@/lib/db';
+import { createClient } from '@/lib/supabase/server';
 
 export default async function Home() {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   const [services, stats, testimonials] = await Promise.all([
     getServices(),
     getStats(),
@@ -17,9 +23,9 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col min-h-screen gradient-background">
-      <Header />
+      <Header user={user} />
       <main className="flex-1">
-        <Hero />
+        <Hero user={user} />
         <Services services={services} />
         <Stats stats={stats} />
         <Features />

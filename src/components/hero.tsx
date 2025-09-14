@@ -3,8 +3,10 @@ import { Button } from '@/components/ui/button';
 import { DomainSuggester } from '@/components/domain-suggester';
 import { DiscordIcon } from './icons/discord-icon';
 import { Gamepad2, ArrowRight } from 'lucide-react';
+import { signInWithDiscord } from '@/lib/auth-actions';
+import type { User } from '@supabase/supabase-js';
 
-export function Hero() {
+export function Hero({ user }: { user: User | null }) {
   return (
     <section id="hero" className="relative text-center py-20 sm:py-32 lg:py-40">
       <div className="container mx-auto px-4">
@@ -22,12 +24,14 @@ export function Hero() {
               <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Button>
-          <Button variant="outline" size="lg" asChild className="h-14 px-8 text-lg w-full sm:w-auto">
-            <Link href="#">
-              <DiscordIcon className="h-6 w-6 mr-2" />
-              Login with Discord
-            </Link>
-          </Button>
+          {!user && (
+            <form action={signInWithDiscord}>
+              <Button variant="outline" size="lg" type="submit" className="h-14 px-8 text-lg w-full sm:w-auto">
+                  <DiscordIcon className="h-6 w-6 mr-2" />
+                  Login with Discord
+              </Button>
+            </form>
+          )}
         </div>
         <DomainSuggester />
       </div>

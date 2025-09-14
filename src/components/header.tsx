@@ -2,11 +2,22 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Cloud, Menu, X } from 'lucide-react';
+import { Cloud, Menu, User as UserIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Dialog, DialogContent, DialogTrigger, DialogClose, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import type { User } from '@supabase/supabase-js';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from './ui/dropdown-menu';
+import { signInWithDiscord, signOut } from '@/lib/auth-actions';
 
 const navLinks = [
   { href: '#home', label: 'Home' },
@@ -15,7 +26,7 @@ const navLinks = [
   { href: '#contact', label: 'Contact' },
 ];
 
-export function Header() {
+export function Header({ user }: { user: User | null }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -25,6 +36,46 @@ export function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const UserMenu = () => {
+    if (user) {
+      return (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+              <Avatar className="h-10 w-10">
+                <AvatarImage src={user.user_metadata.avatar_url} alt={user.user_metadata.full_name} />
+                <AvatarFallback>
+                  {user.user_metadata.full_name?.split(' ').map((n: string) => n[0]).join('') || <UserIcon />}
+                </AvatarFallback>
+              </Avatar>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56" align="end" forceMount>
+            <DropdownMenuLabel className="font-normal">
+              <div className="flex flex-col space-y-1">
+                <p className="text-sm font-medium leading-none">{user.user_metadata.full_name}</p>
+                <p className="text-xs leading-none text-muted-foreground">{user.email}</p>
+              </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <form action={signOut}>
+              <button type="submit" className="w-full">
+                <DropdownMenuItem>
+                  Log out
+                </DropdownMenuItem>
+              </button>
+            </form>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      );
+    }
+    return (
+      <form action={signInWithDiscord}>
+        <Button>Login</Button>
+      </form>
+    );
+  };
 
   const NavContent = () => (
     <>
@@ -59,7 +110,9 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <ModeToggle />
-          <Button>Login</Button>
+          <div className="hidden md:flex">
+            <UserMenu />
+          </div>
           <div className="md:hidden">
             <Dialog>
               <DialogTrigger asChild>
@@ -69,13 +122,16 @@ export function Header() {
                 </Button>
               </DialogTrigger>
               <DialogContent className="glass-card w-auto max-w-[calc(100vw-2rem)] sm:max-w-md rounded-2xl">
-                <DialogTitle className="sr-only">Navigation Menu</DialogTitle>
+                 <DialogTitle className="sr-only">Navigation Menu</DialogTitle>
                 <nav className="flex flex-col items-center gap-6 py-8">
                   {navLinks.map(({ href, label }) => (
                     <DialogClose key={label} asChild>
                         <Link href={href} className="text-2xl font-bold tracking-tight transition-colors hover:text-primary">{label}</Link>
                     </DialogClose>
                   ))}
+                   <DialogClose asChild>
+                    <UserMenu />
+                  </DialogClose>
                 </nav>
               </DialogContent>
             </Dialog>
