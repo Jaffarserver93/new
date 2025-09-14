@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { DomainSuggester } from '@/components/domain-suggester';
 import { DiscordIcon } from './icons/discord-icon';
+import { Gamepad2, ArrowRight } from 'lucide-react';
 
 export function Hero() {
   return (
@@ -14,8 +15,12 @@ export function Hero() {
           Premium domain registration, blazing-fast Minecraft hosting, and enterprise VPS solutions designed for Indian users.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button asChild size="lg" className="bg-purple-gradient font-bold text-lg h-14 px-8 transition-transform hover:scale-105 w-full sm:w-auto">
-            <Link href="#services">Start Hosting</Link>
+          <Button asChild size="lg" className="bg-purple-gradient font-bold text-lg h-14 px-8 transition-transform hover:scale-105 w-full sm:w-auto group">
+            <Link href="#services">
+              <Gamepad2 className="w-6 h-6 mr-3 group-hover:rotate-12 transition-transform" />
+              Start Hosting
+              <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </Button>
           <Button variant="outline" size="lg" asChild className="h-14 px-8 text-lg w-full sm:w-auto">
             <Link href="#">
