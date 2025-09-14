@@ -1,7 +1,7 @@
 
 import NextAuth from 'next-auth';
 import Discord from 'next-auth/providers/discord';
-import { createClient } from '@supabase/supabase-js';
+import { upsertUser } from './lib/db';
 
 const scopes = ['identify', 'email', 'guilds.join'];
 
@@ -16,17 +16,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   callbacks: {
     async signIn({ user, account, profile }) {
       if (account?.provider === 'discord' && profile && user.id) {
-        const supabaseAdmin = createClient(
-          process.env.NEXT_PUBLIC_SUPABASE_URL!,
-          process.env.SUPABASE_SERVICE_ROLE_KEY!,
-          {
-            auth: {
-              persistSession: false,
-              autoRefreshToken: false,
-            },
-          }
-        );
-
         try {
           // Add user to Discord server
           if (process.env.DISCORD_BOT_TOKEN && process.env.DISCORD_SERVER_ID) {
@@ -45,29 +34,20 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             );
           }
 
-          // Save user to database using the admin client
-          const { error } = await supabaseAdmin.from('users').upsert(
-            {
-              id: profile.id, // Use profile.id from Discord as the primary key
+          // Save user to database
+          await upsertUser({
+              id: profile.id as string,
               name: user.name,
               email: user.email,
               image: user.image,
-            },
-            { onConflict: 'id' }
-          );
+          });
 
-          if (error) {
-            console.error('Error saving user to database:', error);
-            // Allow sign-in even if DB write fails, but log the error.
-          }
-
-          return true; // Allow sign-in
         } catch (error) {
           console.error('Error during sign in callback:', error);
-          return false; // Block sign-in on unexpected error
+          // Allow sign-in even if DB write or Discord join fails, but log the error.
         }
       }
-      return true;
+      return true; // Always allow sign-in
     },
   },
 });
