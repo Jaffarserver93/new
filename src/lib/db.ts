@@ -26,15 +26,18 @@ export async function getServices(): Promise<Service[]> {
     return mockServices;
   }
 
-  try {
-    const { data, error } = await supabase.from('services').select('*');
-    if (error) throw error;
-    if (!data || data.length === 0) return mockServices;
-    return data as Service[];
-  } catch (error) {
-    console.error('Failed to fetch services:', error);
+  const { data, error } = await supabase.from('services').select('*');
+  
+  if (error) {
+    console.error('Failed to fetch services:', error.message);
     return mockServices;
   }
+  
+  if (!data || data.length === 0) {
+    return mockServices;
+  }
+  
+  return data as Service[];
 }
 
 export async function getStats(): Promise<Stat[]> {
@@ -51,15 +54,18 @@ export async function getStats(): Promise<Stat[]> {
     return mockStats;
   }
 
-  try {
-    const { data, error } = await supabase.from('stats').select('*');
-    if (error) throw error;
-    if (!data || data.length === 0) return mockStats;
-    return data as Stat[];
-  } catch (error) {
-    console.error('Failed to fetch stats:', error);
+  const { data, error } = await supabase.from('stats').select('*');
+
+  if (error) {
+    console.error('Failed to fetch stats:', error.message);
     return mockStats;
   }
+
+  if (!data || data.length === 0) {
+    return mockStats;
+  }
+  
+  return data as Stat[];
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {
@@ -75,13 +81,16 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     return mockTestimonials;
   }
 
-  try {
-    const { data, error } = await supabase.from('testimonials').select('*');
-    if (error) throw error;
-    if (!data || data.length === 0) return mockTestimonials;
-    return data as Testimonial[];
-  } catch (error) {
-    console.error('Failed to fetch testimonials:', error);
+  const { data, error } = await supabase.from('testimonials').select('*');
+
+  if (error) {
+    console.error('Failed to fetch testimonials:', error.message);
     return mockTestimonials;
   }
+  
+  if (!data || data.length === 0) {
+    return mockTestimonials;
+  }
+
+  return data as Testimonial[];
 }
