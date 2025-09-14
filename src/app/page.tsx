@@ -5,6 +5,7 @@ import { Stats } from '@/components/stats';
 import { Testimonials } from '@/components/testimonials';
 import { Cta } from '@/components/cta';
 import { Footer } from '@/components/footer';
+import { Features } from '@/components/features';
 import { getServices, getStats, getTestimonials } from '@/lib/db';
 
 export default async function Home() {
@@ -21,6 +22,7 @@ export default async function Home() {
         <Hero />
         <Services services={services} />
         <Stats stats={stats} />
+        <Features />
         <Testimonials testimonials={testimonials} />
         <Cta />
       </main>
