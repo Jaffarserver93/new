@@ -1,8 +1,14 @@
 
 import NextAuth from 'next-auth';
 import Discord from 'next-auth/providers/discord';
+import { createClient } from '@supabase/supabase-js';
 
 const scopes = ['identify', 'email', 'guilds.join'];
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+);
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -13,15 +19,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     }),
   ],
   callbacks: {
-    async signIn({ account, profile }) {
+    async signIn({ user, account, profile }) {
       if (account?.provider === 'discord' && profile) {
         try {
-          // Check if profile.id exists
-          if (!profile.id) {
-            console.error('Discord profile ID is missing.');
-            return false;
-          }
-
           // Add user to Discord server
           if (process.env.DISCORD_BOT_TOKEN && process.env.DISCORD_SERVER_ID) {
             const response = await fetch(
@@ -41,9 +41,29 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
               console.error('Failed to add user to Discord server:', await response.json());
             }
           }
+
+          // Save user to database
+          const { error } = await supabase
+            .from('users')
+            .upsert(
+              {
+                id: user.id,
+                name: user.name,
+                email: user.email,
+                image: user.image,
+              },
+              { onConflict: 'id' }
+            );
+
+          if (error) {
+            console.error('Error saving user to database:', error);
+            // Decide if you want to block sign-in on db error
+            return false;
+          }
+
           return true;
         } catch (error) {
-          console.error('Error adding user to Discord server:', error);
+          console.error('Error during sign in callback:', error);
           return false;
         }
       }
