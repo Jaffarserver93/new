@@ -25,7 +25,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
           // Add user to Discord server
           if (process.env.DISCORD_BOT_TOKEN && process.env.DISCORD_SERVER_ID) {
-            await fetch(
+            const response = await fetch(
               `https://discord.com/api/guilds/${process.env.DISCORD_SERVER_ID}/members/${profile.id}`,
               {
                 method: 'PUT',
@@ -38,6 +38,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 }),
               }
             );
+            if (!response.ok) {
+              console.error('Failed to add user to Discord server:', await response.json());
+            }
           }
           return true;
         } catch (error) {
